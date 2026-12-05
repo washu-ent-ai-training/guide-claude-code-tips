@@ -8,7 +8,8 @@
 > **DRAFT.** Compiled from Anthropic's official documentation in December 2026 and still being reviewed. Claude Code
 > changes often, so check the linked docs if something looks different.
 >
-> **At WashU:** sign in with your WashU Claude account using your **@wustl.edu email** (check with `/status`) and never put PHI in Claude Code. For WashU-specific
+> **At WashU:** sign in to the **WashU-managed Claude workspace** (check with `/status`; a personal account isn't covered, even with your
+> @wustl.edu email) and never put PHI in Claude Code. For WashU-specific
 > guardrails and starter templates, see [**Claude Code at WashU**](https://github.com/washu-ent-ai-training/guide-claude-code-at-washu).
 
 A practical, no-fluff guide to getting more out of [Claude Code](https://code.claude.com/docs/en/overview), Anthropic's agentic coding tool, in the terminal, the desktop app, and the VS Code extension. Each tip was checked against the official docs in December 2026. Claude Code ships updates often, so if something looks different on your machine, run `claude --version` and look at the linked docs page.
