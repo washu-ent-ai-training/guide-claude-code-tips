@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=$(jq -r '.tool_input.file_path') && npx prettier --write --ignore-unknown \"$f\"",
+            "command": "f=$(jq -r '.tool_input.file_path') && npx --no-install prettier --write --ignore-unknown -- \"$f\"",
             "timeout": 30
           }
         ]

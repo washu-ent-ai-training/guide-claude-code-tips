@@ -18,7 +18,8 @@ A practical, no-fluff guide to getting more out of [Claude Code](https://code.cl
 
 ## 1. Install and first run
 
-The native installer is the recommended route. Installing with npm is deprecated.
+The native installer is the recommended route. Installing with npm is deprecated. The `curl ... | bash` and
+`irm ... | iex` lines run Anthropic's install script; only run them from the official URLs shown.
 
 ```bash
 # macOS / Linux
@@ -349,14 +350,16 @@ To call one, say `use the reviewer subagent to check SPEC.md against my changes`
 
 ## 12. MCP: connect outside tools
 
-If a tool has a CLI (like `gh`), Claude can usually just use it. For systems without one, use the Model Context Protocol (MCP):
+If a tool has a CLI (like `gh`), Claude can usually just use it. For systems without one, use the Model Context Protocol (MCP).
+At WashU, use only MCP servers WashU has enabled or that you fully trust, pin versions for local servers, and
+keep API keys out of shared config files:
 
 ```bash
 # remote HTTP server
 claude mcp add --transport http notion https://mcp.notion.com/mcp
 
-# local stdio server (everything after -- is the launch command)
-claude mcp add --env AIRTABLE_API_KEY=YOUR_KEY --transport stdio airtable -- npx -y airtable-mcp-server
+# local stdio server (everything after -- is the launch command); pin an exact version
+claude mcp add --transport stdio my-tool -- npx -y some-mcp-server@1.2.3
 
 # share with the team via .mcp.json in the repo
 claude mcp add --transport http shared-server --scope project https://example.com/mcp
