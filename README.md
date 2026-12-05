@@ -49,6 +49,11 @@ claude
 
 Files in parent folders load at launch. Files in subfolders load on demand, once Claude touches a file in that folder. If your repo already has an `AGENTS.md` and no `CLAUDE.md`, Claude Code reads the `AGENTS.md`.
 
+**Recommended if your team uses several AI tools:** keep shared rules in `AGENTS.md` (the cross-tool standard that
+Codex, Copilot, and others read) and put a single line, `@AGENTS.md`, at the top of `CLAUDE.md`, followed by anything
+only Claude needs. Claude Code reads `AGENTS.md` on its own only when there's no `CLAUDE.md`, so the import keeps
+both working. See the [AGENTS.md guide](https://github.com/washu-ent-ai-training/guide-agents-md).
+
 **What belongs in it:**
 
 - Exact commands for build, test, typecheck, and lint, including how to run *one* test file
